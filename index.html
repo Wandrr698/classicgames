@@ -207,12 +207,12 @@
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-amoled/80 border-b border-borderSubtle">
-    <div class="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
-      <button id="btn-logo-home" class="flex items-center gap-2.5 text-left active:scale-95 transition">
+    <div class="max-w-lg mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+      <button id="btn-logo-home" class="flex items-center gap-2 text-left active:scale-95 transition min-w-0 shrink">
         <!-- Custom Classic Mallu Games SVG Logo -->
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-600 p-[1.5px] shadow-md flex-shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-600 p-[1.5px] shadow-md flex-shrink-0">
           <div class="w-full h-full rounded-[10px] bg-zinc-950 flex items-center justify-center">
-            <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- Stylized folded paper chit + notebook grid + crown spark -->
               <path d="M7 10L16 5L25 10V22L16 27L7 22V10Z" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round"/>
               <path d="M7 10L16 15L25 10" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round"/>
@@ -221,13 +221,13 @@
             </svg>
           </div>
         </div>
-        <div>
-          <h1 class="text-sm font-extrabold leading-none tracking-tight">Classic Mallu Games</h1>
-          <p class="text-[10px] text-zinc-400 font-ml leading-tight mt-0.5">ക്ലാസിക് മല്ലു ഗെയിംസ്</p>
+        <div class="min-w-0 overflow-hidden">
+          <h1 class="text-xs sm:text-sm font-extrabold leading-none tracking-tight truncate">Classic Mallu Games</h1>
+          <p class="hidden sm:block text-[10px] text-zinc-400 font-ml leading-tight mt-0.5 truncate">ക്ലാസിക് മല്ലു ഗെയിംസ്</p>
         </div>
       </button>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Multi-page Navigation Pills -->
         <nav id="top-nav-pills" class="hidden sm:flex items-center gap-1 p-1 rounded-full bg-surface border border-borderSubtle">
           <button data-nav="view-home" class="nav-pill px-3 py-1 rounded-full text-[11px] font-semibold text-zinc-400 border border-transparent hover:text-white transition">Home</button>
@@ -238,8 +238,24 @@
         <button id="btn-home-pill" class="hidden sm:hidden px-2.5 py-1.5 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 text-[11px] font-semibold transition active:scale-95">
           Menu
         </button>
+
+        <!-- Sound Effects Toggle -->
+        <button id="btn-sound-toggle" title="Toggle Sound Effects" aria-label="Toggle sound"
+          class="w-8 h-8 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 flex items-center justify-center transition active:scale-95 shrink-0">
+          <svg id="icon-sound-on" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 text-zinc-500 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
         <button id="btn-theme-toggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme"
-          class="w-8 h-8 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 flex items-center justify-center transition active:scale-95">
+          class="w-8 h-8 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 flex items-center justify-center transition active:scale-95 shrink-0">
           <!-- Sun icon (shown in dark mode) -->
           <svg id="icon-sun" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
@@ -258,12 +274,12 @@
           </svg>
         </button>
 
-        <div id="header-room-controls" class="hidden items-center gap-2">
-          <button id="btn-open-leaderboard" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 text-xs font-medium transition active:scale-95">
+        <div id="header-room-controls" class="hidden items-center gap-1.5 shrink-0">
+          <button id="btn-open-leaderboard" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 text-xs font-medium transition active:scale-95">
             <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
-            <span>Scores</span>
+            <span class="hidden sm:inline">Scores</span>
           </button>
-          <div id="header-room-code" class="font-mono text-xs font-bold px-2.5 py-1.5 rounded-full bg-zinc-900 border border-borderSubtle text-zinc-200 tracking-wider">----</div>
+          <div id="header-room-code" class="font-mono text-[11px] font-bold px-2 py-1.5 rounded-full bg-zinc-900 border border-borderSubtle text-zinc-200 tracking-wider">----</div>
         </div>
       </div>
     </div>
@@ -912,6 +928,64 @@
     let currentUser = null;
     let useLocalFallback = false;
 
+    // --- Built-in Web Audio Sound Effects ---
+    let soundEnabled = localStorage.getItem('kp_sound') !== 'off';
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.08, type = 'sine', volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration + 0.02);
+    }
+
+    function playSfx(name) {
+      if (!soundEnabled) return;
+      if (name === 'click') {
+        playTone(520, 0.05, 'triangle', 0.08);
+      } else if (name === 'flip') {
+        playTone(300, 0.06, 'sine', 0.09, 0);
+        playTone(480, 0.08, 'triangle', 0.09, 0.045);
+      } else if (name === 'win') {
+        playTone(523.25, 0.12, 'triangle', 0.12, 0);
+        playTone(659.25, 0.12, 'triangle', 0.12, 0.09);
+        playTone(783.99, 0.25, 'triangle', 0.14, 0.18);
+      } else if (name === 'lose') {
+        playTone(320, 0.14, 'sawtooth', 0.08, 0);
+        playTone(230, 0.26, 'sawtooth', 0.08, 0.12);
+      } else if (name === 'start') {
+        playTone(392, 0.08, 'sine', 0.1, 0);
+        playTone(523.25, 0.16, 'sine', 0.12, 0.08);
+      }
+    }
+
+    function applySoundUI() {
+      const onIcon = document.getElementById('icon-sound-on');
+      const offIcon = document.getElementById('icon-sound-off');
+      if (onIcon && offIcon) {
+        onIcon.classList.toggle('hidden', !soundEnabled);
+        offIcon.classList.toggle('hidden', soundEnabled);
+      }
+    }
+
     const sessionPlayerId = (() => {
       let id = localStorage.getItem('kp_player_id');
       if (!id) {
@@ -1111,17 +1185,17 @@
         const prevPhase = state.room?.phase;
         state.room = snap.data();
 
-        // Reset local chit flip when new round starts
-        if (prevRound !== state.room.round || (prevPhase !== 'deal' && state.room.phase === 'deal')) {
-          state.isChitFlipped = false;
-          state.selectedSuspects = [];
-        }
-
-        // Trigger confetti on round result if Police won or Game Over
-        if (prevPhase !== 'result' && state.room.phase === 'result' && state.room.lastResult?.correct) {
-          if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+        // Trigger confetti & sound on round result or Game Over
+        if (prevPhase !== 'result' && state.room.phase === 'result') {
+          if (state.room.lastResult?.correct) {
+            playSfx('win');
+            if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+          } else {
+            playSfx('lose');
+          }
         }
         if (prevPhase !== 'gameover' && state.room.phase === 'gameover') {
+          playSfx('win');
           if (typeof confetti === 'function') confetti({ particleCount: 140, spread: 90, origin: { y: 0.6 } });
         }
 
@@ -1203,7 +1277,7 @@
       const totalRoundsLabel = room.totalRounds >= 999 ? '∞' : room.totalRounds;
       document.getElementById('game-round-label').textContent = `${room.round} / ${totalRoundsLabel}`;
 
-      const phaseNames = { deal: 'Deal Phase', reveal: 'Raja Calls', investigate: 'Police Hunting', result: 'Round Result' };
+      const phaseNames = { deal: 'Deal Phase', reveal: 'Police Hunting', investigate: 'Police Hunting', result: 'Round Result' };
       document.getElementById('game-phase-badge').textContent = phaseNames[room.phase] || room.phase;
 
       // Update my chit
@@ -1220,10 +1294,10 @@
       // Render Phase Action Box
       renderPhaseActionBox(room, me, myRole, isAdmin);
 
-      // Render Players Grid
+      // Render Players Grid — no one is revealed until Police submits their guess
       const playersList = Object.values(room.players || {}).sort((a, b) => a.joinedAt - b.joinedAt);
       const kallanCount = Object.values(room.roles || {}).filter(r => r === 'Kallan').length;
-      const canPoliceSelect = room.phase === 'investigate' && myRole === 'Police';
+      const canPoliceSelect = (room.phase === 'investigate' || room.phase === 'deal') && myRole === 'Police';
 
       const hint = document.getElementById('table-suspect-hint');
       hint.classList.toggle('hidden', !canPoliceSelect);
@@ -1270,6 +1344,7 @@
       if (canPoliceSelect) {
         document.querySelectorAll('.suspect-card:not(:disabled)').forEach(btn => {
           btn.addEventListener('click', () => {
+            playSfx('click');
             const pid = btn.getAttribute('data-player-id');
             if (state.selectedSuspects.includes(pid)) {
               state.selectedSuspects = state.selectedSuspects.filter(id => id !== pid);
@@ -1286,40 +1361,14 @@
     function renderPhaseActionBox(room, me, myRole, isAdmin) {
       const box = document.getElementById('phase-action-area');
       const kallanCount = Object.values(room.roles || {}).filter(r => r === 'Kallan').length;
-      const rajaId = Object.keys(room.roles || {}).find(id => room.roles[id] === 'Raja');
       const policeId = Object.keys(room.roles || {}).find(id => room.roles[id] === 'Police');
-      const rajaIsBot = room.players?.[rajaId]?.isBot;
       const policeIsBot = room.players?.[policeId]?.isBot;
 
-      if (room.phase === 'deal') {
-        if (myRole === 'Raja') {
-          box.innerHTML = `
-            <p class="text-xs text-zinc-300">You are the <strong class="text-amber-400">Raja (👑)</strong>! Tap below to reveal yourself and summon the Police.</p>
-            <button id="btn-raja-reveal" class="w-full py-3 rounded-xl bg-amber-400 text-black font-bold text-sm hover:bg-amber-300 transition active:scale-[0.98]">
-              "Ente Manthri aaraanu? Police, find the Kallan!"
-            </button>
-          `;
-          document.getElementById('btn-raja-reveal').addEventListener('click', () => triggerRajaReveal());
-        } else {
-          box.innerHTML = `
-            <div class="flex items-center justify-center gap-2 py-2 text-xs text-zinc-400">
-              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              Waiting for the <strong class="text-white">Raja</strong> to reveal themselves...
-            </div>
-            ${isAdmin && rajaIsBot ? `<button id="btn-bot-raja" class="w-full py-2.5 rounded-xl bg-surface border border-borderSubtle text-xs font-medium hover:border-zinc-400">Simulate Bot Raja Reveal</button>` : ''}
-          `;
-          if (isAdmin && rajaIsBot) {
-            document.getElementById('btn-bot-raja').addEventListener('click', () => triggerRajaReveal());
-          }
-        }
-        return;
-      }
-
-      if (room.phase === 'investigate') {
+      if (room.phase === 'deal' || room.phase === 'investigate') {
         if (myRole === 'Police') {
           const ready = state.selectedSuspects.length === kallanCount;
           box.innerHTML = `
-            <p class="text-xs text-zinc-300">You are the <strong class="text-emerald-400">Police (🕵️)</strong>! Tap <strong>${kallanCount}</strong> hidden player${kallanCount > 1 ? 's' : ''} below to arrest the Kallan.</p>
+            <p class="text-xs text-zinc-300">You are the <strong class="text-emerald-400">Police (🕵️)</strong>! Everyone's chit stays hidden until you arrest the Kallan. Tap <strong>${kallanCount}</strong> player${kallanCount > 1 ? 's' : ''} below.</p>
             <button id="btn-submit-guess" ${ready ? '' : 'disabled'} class="w-full py-3 rounded-xl bg-emerald-500 text-black font-bold text-sm disabled:opacity-30 hover:bg-emerald-400 transition active:scale-[0.98]">
               ${ready ? 'Arrest Suspect!' : `Select ${kallanCount - state.selectedSuspects.length} more suspect(s)`}
             </button>
@@ -1329,13 +1378,13 @@
           box.innerHTML = `
             <div class="flex items-center justify-center gap-2 py-2 text-xs text-zinc-400">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <strong class="text-white">${room.players?.[policeId]?.name || 'Police'}</strong> is investigating... Keep a poker face!
+              No one reveals yet! Waiting for the <strong class="text-white">Police</strong> to catch the Kallan...
             </div>
             ${isAdmin && policeIsBot ? `<button id="btn-bot-police" class="w-full py-2.5 rounded-xl bg-surface border border-borderSubtle text-xs font-medium hover:border-zinc-400">Simulate Bot Police Guess</button>` : ''}
           `;
           if (isAdmin && policeIsBot) {
             document.getElementById('btn-bot-police').addEventListener('click', () => {
-              const hiddenIds = Object.keys(room.players).filter(id => !room.revealed?.[id] && id !== policeId);
+              const hiddenIds = Object.keys(room.players).filter(id => id !== policeId);
               submitPoliceGuess(shuffle(hiddenIds).slice(0, kallanCount));
             });
           }
@@ -1368,20 +1417,6 @@
     }
 
     // --- Game Actions ---
-    async function triggerRajaReveal() {
-      const room = state.room;
-      const revealed = {};
-      Object.entries(room.roles).forEach(([pid, role]) => {
-        if (['Raja', 'Rani', 'Manthri', 'Sipahi', 'Police'].includes(role)) {
-          revealed[pid] = true;
-        }
-      });
-      await updateRoomState(room.code, {
-        phase: 'investigate',
-        revealed
-      });
-    }
-
     async function submitPoliceGuess(suspectIds) {
       const room = state.room;
       const actualKallans = Object.keys(room.roles).filter(id => room.roles[id] === 'Kallan');
@@ -1394,7 +1429,7 @@
         let pts = ROLE_META[role].points;
         if (!correct) {
           if (role === 'Police') pts = 0;
-          if (role === 'Kallan') pts = Math.round(100 / actualKallans.length);
+          if (role === 'Kallan') pts = 100;
         }
         deltas[pid] = pts;
         updatedPlayers[pid].score = (updatedPlayers[pid].score || 0) + pts;
@@ -1418,12 +1453,13 @@
         await updateRoomState(room.code, { phase: 'gameover' });
         return;
       }
+      playSfx('start');
       const playerIds = Object.keys(room.players);
       const pool = shuffle(getRolePool(playerIds.length));
       const roles = {};
       playerIds.forEach((pid, idx) => { roles[pid] = pool[idx]; });
       await updateRoomState(room.code, {
-        phase: 'deal',
+        phase: 'investigate',
         round: room.round + 1,
         roles,
         revealed: {},
@@ -1442,16 +1478,26 @@
 
     const savedTheme = localStorage.getItem('kp_theme') || 'dark';
     applyTheme(savedTheme);
+    applySoundUI();
+
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('kp_sound', soundEnabled ? 'on' : 'off');
+      applySoundUI();
+      if (soundEnabled) playSfx('click');
+    });
 
     document.getElementById('btn-theme-toggle').addEventListener('click', () => {
       const currentlyDark = document.documentElement.classList.contains('dark');
       applyTheme(currentlyDark ? 'light' : 'dark');
+      playSfx('click');
     });
 
     // --- Event Listeners ---
     document.getElementById('chit-container').addEventListener('click', () => {
       if (state.room?.phase === 'result') return;
       state.isChitFlipped = !state.isChitFlipped;
+      playSfx('flip');
       document.getElementById('chit-inner').classList.toggle('rotate-y-180', state.isChitFlipped);
     });
 
@@ -1576,8 +1622,9 @@
       const pool = shuffle(getRolePool(playerIds.length));
       const roles = {};
       playerIds.forEach((pid, idx) => { roles[pid] = pool[idx]; });
+      playSfx('start');
       await updateRoomState(room.code, {
-        phase: 'deal',
+        phase: 'investigate',
         round: 1,
         roles,
         revealed: {},
@@ -1911,6 +1958,7 @@
 
     async function callBingoNumber(num, who) {
       if (bingoState.gameOver || bingoState.called.has(num)) return;
+      playSfx('click');
 
       if (bingoState.online) {
         if (bingoState.turn !== 'player') return;
